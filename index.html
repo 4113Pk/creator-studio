@@ -5,157 +5,139 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Creator Super-Studio</title>
   <script src="https://minepi.com"></script>
-  <script src="https://tailwindcss.com"></script>
   <style>
-    body { background-color: #090d16; color: #f8fafc; font-family: system-ui, sans-serif; padding-bottom: 85px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #050811; color: #f8fafc; min-height: 100vh; padding-bottom: 95px; overflow-x: hidden; }
+
+    /* Dynamic Motion Background */
+    .bg-layer { position: fixed; inset: 0; z-index: -3; background-size: cover; background-position: center; transition: background-image 1.2s ease-in-out; animation: kenBurns 22s ease-in-out infinite alternate; filter: brightness(0.45) saturate(1.3); }
+    .bg-overlay { position: fixed; inset: 0; z-index: -2; background: radial-gradient(circle at 50% 20%, rgba(124,58,237,0.22), rgba(5,8,17,0.88) 75%); backdrop-filter: blur(4px); }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.12) translate(-1.5%, -1%); }
+      100% { transform: scale(1.06) translate(1.5%, 1%); }
+    }
+
+    /* Blurred PRADYUN Watermark */
+    .watermark-wrap { position: fixed; inset: 0; z-index: -1; display: flex; flex-direction: column; justify-content: center; align-items: center; pointer-events: none; overflow: hidden; }
+    .watermark-text { font-size: 16vw; font-weight: 900; letter-spacing: 14px; color: rgba(255, 255, 255, 0.06); filter: blur(6px); user-select: none; animation: floatMark 10s ease-in-out infinite alternate; text-transform: uppercase; }
+    @keyframes floatMark {
+      0% { transform: translateY(-18px) scale(0.98); }
+      100% { transform: translateY(18px) scale(1.03); }
+    }
+
+    /* Header */
+    header { background: rgba(9, 13, 24, 0.78); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+    .logo { font-size: 17px; font-weight: 900; background: linear-gradient(90deg, #c084fc, #f472b6, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .user-txt { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .badge { background: rgba(88, 28, 135, 0.65); border: 1px solid #a855f7; color: #f3e8ff; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .btn-pi { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; border: none; padding: 7px 12px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
+
+    /* Main & Cards */
+    main { padding: 16px; max-width: 500px; margin: auto; }
+    .card { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 16px; margin-bottom: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); animation: fadeUp 0.5s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .card h2 { font-size: 15px; margin-bottom: 12px; color: #f1f5f9; display: flex; align-items: center; gap: 6px; }
+    .row { display: flex; gap: 8px; margin-bottom: 10px; }
+
+    input, textarea, select { width: 100%; background: rgba(5, 8, 17, 0.85); border: 1px solid rgba(148, 163, 184, 0.25); color: #fff; padding: 11px; border-radius: 12px; font-size: 13px; outline: none; }
+    input:focus, textarea:focus { border-color: #c084fc; }
+
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 700; font-size: 13px; color: #fff; cursor: pointer; transition: 0.2s; }
+    .btn:active { transform: scale(0.96); }
+    .btn-purple { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+    .btn-indigo { background: linear-gradient(135deg, #4338ca, #6366f1); }
+    .btn-pink { background: linear-gradient(135deg, #db2777, #f43f5e); }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #000; }
+    .btn-cyan { background: linear-gradient(135deg, #0284c7, #06b6d4); }
+    .btn-green { background: #059669; display: inline-block; text-align: center; text-decoration: none; margin-top: 10px; }
+    .btn-mic { background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(148, 163, 184, 0.3); color: #fff; border-radius: 12px; padding: 0 14px; font-size: 18px; cursor: pointer; }
+
+    /* Home Showcase Stream */
+    .hero-banner { text-align: center; padding: 10px 4px 16px; }
+    .hero-banner h3 { font-size: 20px; font-weight: 800; background: linear-gradient(90deg, #fff, #e879f9, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-banner p { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+    .showcase-card { position: relative; border-radius: 18px; overflow: hidden; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; opacity: 0; animation: slideInItem 0.6s forwards; }
+    .showcase-card:nth-child(1) { animation-delay: 0.1s; }
+    .showcase-card:nth-child(2) { animation-delay: 0.3s; }
+    .showcase-card:nth-child(3) { animation-delay: 0.5s; }
+    .showcase-card:nth-child(4) { animation-delay: 0.7s; }
+    @keyframes slideInItem { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .showcase-card img { width: 100%; height: 145px; object-fit: cover; display: block; animation: kenBurns 16s infinite alternate; }
+    .showcase-info { position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,8,17,0.95), rgba(5,8,17,0.2)); padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .tag-pill { align-self: flex-start; background: rgba(168,85,247,0.85); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 8px; margin-bottom: 6px; }
+
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    .glass { background: rgba(23, 32, 53, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+    .output-box { background: rgba(5, 8, 17, 0.88); border: 1px solid #334155; border-radius: 12px; padding: 12px; margin-top: 12px; font-size: 13px; line-height: 1.6; white-space: pre-line; max-height: 220px; overflow-y: auto; }
+    .hidden { display: none !important; }
+    .preview-media, canvas { width: 100%; border-radius: 12px; margin-top: 10px; border: 1px solid rgba(255,255,255,0.2); }
+
+    /* Bottom Nav */
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(9, 13, 24, 0.92); backdrop-filter: blur(18px); border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-around; padding: 9px 0; z-index: 50; }
+    .nav-btn { background: none; border: none; color: #94a3b8; font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .nav-btn span { font-size: 17px; }
+    .nav-btn.active { color: #e879f9; font-weight: 800; transform: translateY(-2px); }
   </style>
 </head>
 <body>
 
-  <header class="glass sticky top-0 z-50 px-4 py-3 flex justify-between items-center">
+  <!-- Animated Background & Blurred PRADYUN Watermark -->
+  <div id="dynamic-bg" class="bg-layer"></div>
+  <div class="bg-overlay"></div>
+  <div class="watermark-wrap">
+    <div class="watermark-text">PRADYUN</div>
+  </div>
+
+  <header>
     <div>
-      <h1 class="text-base font-extrabold bg-gradient-to-r from-purple-400 via-pink-400 to-amber-400 bg-clip-text text-transparent">AI Creator Super-Studio</h1>
-      <p id="pi-user" class="text-[11px] text-gray-400">Not Connected</p>
+      <div class="logo">AI Creator Super-Studio</div>
+      <div id="pi-user" class="user-txt">Guest Pioneer</div>
     </div>
-    <div class="flex items-center gap-2">
-      <span class="bg-purple-950 border border-purple-500/40 px-2.5 py-1 rounded-full text-xs font-bold text-purple-200">
-        ⚡ <span id="credit-count">5</span>
-      </span>
-      <button onclick="loginPi()" class="bg-amber-500 active:scale-95 text-black font-bold text-xs px-3 py-1.5 rounded-lg">
-        Connect Pi
-      </button>
+    <div class="header-right">
+      <div class="badge">⚡ <span id="credit-count">5</span></div>
+      <button onclick="loginPi()" class="btn-pi">Connect Pi</button>
     </div>
   </header>
 
-  <main class="p-4 max-w-lg mx-auto space-y-4">
-
-    <section id="tab-script" class="tab-content active space-y-4">
-      <div class="glass p-4 rounded-2xl space-y-3">
-        <h2 class="font-bold text-sm text-purple-300">💡 Script, Viral Ideas & Teleprompter</h2>
-        <div class="flex gap-2">
-          <input id="topic-input" type="text" placeholder="Topic likhein ya mic dabakar bolein..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-500" />
-          <button onclick="startVoiceInput('topic-input')" class="bg-slate-800 px-3.5 rounded-xl border border-slate-700 text-lg">🎤</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="generateScript('ideas')" class="bg-indigo-600 py-2.5 rounded-xl text-xs font-bold">🔥 Viral Ideas & Views Tips</button>
-          <button onclick="generateScript('full')" class="bg-purple-600 py-2.5 rounded-xl text-xs font-bold">📝 Full Story / Script</button>
-        </div>
+  <main>
+    <!-- TAB 0: HOME SHOWCASE (One-by-One Flow) -->
+    <div id="tab-home" class="tab-content active">
+      <div class="hero-banner">
+        <h3>Next-Gen AI Creator Engine</h3>
+        <p>Videos, 3D Cartoon Art, Dubbing & Viral Scripts ek hi jagah</p>
       </div>
 
-      <div id="script-output-box" class="glass p-4 rounded-2xl hidden space-y-3">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-bold text-emerald-400">Result Ready:</span>
-          <div class="flex gap-2">
-            <button onclick="toggleTeleprompter()" class="text-xs bg-amber-600 px-2.5 py-1 rounded font-bold">📺 Teleprompter</button>
-            <button onclick="copyText('script-result')" class="text-xs bg-slate-800 px-2.5 py-1 rounded">Copy</button>
+      <div>
+        <div class="showcase-card" onclick="goTab('video', 3)">
+          <img src="https://pollinations.ai" alt="AI Video" />
+          <div class="showcase-info">
+            <span class="tag-pill">🎬 MOTION VIDEO ENGINE</span>
+            <div style="font-weight:800;font-size:15px;">Script-to-Video & Reels Maker</div>
+            <div style="font-size:11px;color:#cbd5e1;">Bolkar ya likhkar downloadable AI video banayein →</div>
           </div>
         </div>
-        <div id="script-result" class="text-sm text-gray-200 whitespace-pre-line leading-relaxed max-h-60 overflow-y-auto p-2 bg-slate-950/60 rounded-xl"></div>
-      </div>
-    </section>
 
-    <section id="tab-image" class="tab-content space-y-4">
-      <div class="glass p-4 rounded-2xl space-y-3">
-        <h2 class="font-bold text-sm text-pink-300">🎨 AI Image, Thumbnail & Green Screen</h2>
-        <textarea id="img-prompt" rows="2" placeholder="Kya banana hai? (e.g. A futuristic robot holding glowing Pi coin, 4k)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm"></textarea>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <select id="img-ratio" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5">
-            <option value="1280x720">16:9 YouTube Thumbnail</option>
-            <option value="720x1280">9:16 Reels / Shorts</option>
-            <option value="1024x1024">1:1 Square Post</option>
-          </select>
-          <select id="img-style" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5">
-            <option value="ultra realistic, 8k, cinematic lighting">Realistic 8K</option>
-            <option value="3d pixar disney animation style">3D Cartoon</option>
-            <option value="isolated subject on solid bright green screen background #00FF00">Green Screen BG</option>
-          </select>
+        <div class="showcase-card" onclick="goTab('image', 2)">
+          <img src="https://pollinations.ai" alt="3D Cartoon" />
+          <div class="showcase-info">
+            <span class="tag-pill" style="background:#db2777;">🎨 3D CARTOON & HD ART</span>
+            <div style="font-weight:800;font-size:15px;">Thumbnail, Nature & Green Screen</div>
+            <div style="font-size:11px;color:#cbd5e1;">Ultra-HD 8K images aur green screen backgrounds →</div>
+          </div>
         </div>
-        <button onclick="generateImage()" class="w-full bg-pink-600 py-2.5 rounded-xl text-sm font-bold">✨ Generate HD Image</button>
-      </div>
 
-      <div id="image-output-box" class="glass p-4 rounded-2xl hidden text-center space-y-3">
-        <p id="img-loading" class="text-xs text-pink-300 animate-pulse">AI Image ban rahi hai (5-8 sec)...</p>
-        <img id="generated-img" onload="document.getElementById('img-loading').style.display='none'" src="" class="w-full rounded-xl border border-slate-700" />
-        <a id="download-img-btn" href="#" target="_blank" class="inline-block bg-emerald-600 text-xs font-bold px-4 py-2 rounded-xl">⬇️ Open & Save HD Image</a>
-      </div>
-    </section>
-
-    <section id="tab-video" class="tab-content space-y-4">
-      <div class="glass p-4 rounded-2xl space-y-3">
-        <h2 class="font-bold text-sm text-amber-300">🎬 Script-to-Video Maker (Downloadable)</h2>
-        <textarea id="video-script" rows="3" placeholder="Har line me ek scene likhein (Max 4 lines for fast free video)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm"></textarea>
-        <div class="flex gap-2 text-xs">
-          <select id="video-lang" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5 flex-1">
-            <option value="hi-IN">Voice: Hindi</option>
-            <option value="en-US">Voice: English</option>
-            <option value="gu-IN">Voice: Gujarati</option>
-          </select>
-          <button onclick="generateRealVideo()" class="bg-amber-500 text-black font-bold px-4 py-2.5 rounded-xl">🎥 Generate Video</button>
+        <div class="showcase-card" onclick="goTab('voice', 4)">
+          <img src="https://pollinations.ai" alt="AI Voice" />
+          <div class="showcase-info">
+            <span class="tag-pill" style="background:#0284c7;">🎙️ VOICE & DUBBING LAB</span>
+            <div style="font-weight:800;font-size:15px;">Male-to-Female & Multi-Language</div>
+            <div style="font-size:11px;color:#cbd5e1;">Hindi, English, Gujarati me voice change karein →</div>
+          </div>
         </div>
-      </div>
 
-      <div id="video-box" class="glass p-4 rounded-2xl hidden space-y-3 text-center">
-        <canvas id="video-canvas" width="640" height="360" class="w-full rounded-xl bg-black border border-slate-700"></canvas>
-        <p id="video-status" class="text-xs text-amber-300">Video render ho raha hai...</p>
-        <a id="download-video-btn" download="ai-creator-video.webm" class="hidden inline-block bg-emerald-600 text-xs font-bold px-4 py-2 rounded-xl">⬇️ Download Video File</a>
-      </div>
-    </section>
-
-    <section id="tab-voice" class="tab-content space-y-4">
-      <div class="glass p-4 rounded-2xl space-y-3">
-        <h2 class="font-bold text-sm text-cyan-300">🎙️ AI Voice Changer & Multi-Language Dubbing</h2>
-        <div class="flex gap-2">
-          <textarea id="voice-text" rows="3" placeholder="Yahan likhein ya mic se bolkar dubbing karein..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm"></textarea>
-          <button onclick="startVoiceInput('voice-text')" class="bg-slate-800 px-3 rounded-xl border border-slate-700 text-lg">🎤</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <select id="voice-lang" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5">
-            <option value="hi-IN">Hindi Dubbing</option>
-            <option value="en-US">English Dubbing</option>
-            <option value="gu-IN">Gujarati Dubbing</option>
-            <option value="es-ES">Spanish Dubbing</option>
-          </select>
-          <select id="voice-pitch" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5">
-            <option value="1.0">Natural Voice</option>
-            <option value="1.45">Female / Soft Voice</option>
-            <option value="0.65">Male / Heavy Bass</option>
-            <option value="1.8">Cartoon / Kid Voice</option>
-          </select>
-        </div>
-        <button onclick="speakText()" class="w-full bg-cyan-600 py-2.5 rounded-xl text-sm font-bold">🔊 Play Dubbed Voice</button>
-      </div>
-    </section>
-
-    <section id="tab-wallet" class="tab-content space-y-4">
-      <div class="glass p-4 rounded-2xl space-y-3 text-center">
-        <h2 class="font-bold text-sm text-emerald-300">💎 Pi Mainnet Wallet & Pro Pass</h2>
-        <p class="text-xs text-gray-400">Har tool use karne par 1 credit lagta hai. Free credits khatam hone par Pi se recharge karein.</p>
-        <div class="p-4 bg-slate-900/90 rounded-xl border border-amber-500/30">
-          <p class="text-xl font-extrabold text-amber-400">0.1 π = 30 Pro Credits</p>
-          <p class="text-[11px] text-gray-400 mt-1">100% Mainnet Verified Transaction</p>
-          <button onclick="buyCreditsWithPi()" class="mt-3 w-full bg-amber-500 text-black font-bold py-2.5 rounded-xl text-sm">
-            Pay 0.1 Pi & Get 30 Credits
-          </button>
-        </div>
-        <button onclick="addFreeCredits()" class="w-full bg-slate-800 border border-slate-700 py-2.5 rounded-xl text-xs text-purple-300 font-semibold">
-          🎁 Claim Daily +2 Free Credits
-        </button>
-      </div>
-    </section>
-
-  </main>
-
-  <nav class="glass fixed bottom-0 left-0 right-0 flex justify-around py-2.5 text-[11px] border-t border-slate-800">
-    <button onclick="switchTab('script', this)" class="nav-btn text-purple-400 font-bold flex flex-col items-center"><span>💡</span>Script</button>
-    <button onclick="switchTab('image', this)" class="nav-btn text-gray-400 flex flex-col items-center"><span>🎨</span>Image</button>
-    <button onclick="switchTab('video', this)" class="nav-btn text-gray-400 flex flex-col items-center"><span>🎬</span>Video</button>
-    <button onclick="switchTab('voice', this)" class="nav-btn text-gray-400 flex flex-col items-center"><span>🎙️</span>Voice</button>
-    <button onclick="switchTab('wallet', this)" class="nav-btn text-gray-400 flex flex-col items-center"><span>💎</span>Wallet</button>
-  </nav>
-
-  <script>
-    const Pi = window.Pi;
-    
+        <div class="showcase-card" onclick="goTab('script', 1)">
+          <img src="https://pollinations.ai" alt="Viral Ideas" />
+          <div class="showcase-info">
+            
