@@ -1,132 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pi Creator Studio by Pradyun AI</title>
+<script src="https://minepi.com"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#03050a;color:#fff;padding-bottom:85px;overflow-x:hidden}
-#bg-cv{position:fixed;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#03040b;color:#fff;padding-bottom:82px;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
 .wm{position:fixed;inset:0;z-index:-1;display:flex;justify-content:center;align-items:center;pointer-events:none}
-.wm span{font-size:14vw;font-weight:900;letter-spacing:12px;color:rgba(255,255,255,.22);filter:blur(2.5px);text-shadow:0 0 35px #c084fc,0 0 65px #38bdf8;animation:pls 4s infinite alternate}
-@keyframes pls{from{transform:scale(.95);opacity:.7}to{transform:scale(1.06);opacity:1}}
-header{background:rgba(7,10,20,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12);padding:10px 13px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-.brand{font-size:14.5px;font-weight:900;background:linear-gradient(90deg,#e879f9,#38bdf8,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.15}
-.pill{background:#3b0764;border:1px solid #c084fc;padding:4px 9px;border-radius:20px;font-size:11.5px;font-weight:800}
-.bpi{background:#f59e0b;color:#000;border:none;padding:6px 10px;border-radius:8px;font-weight:800;font-size:11.5px;cursor:pointer}
-main{padding:14px;max-width:480px;margin:auto}
-.card{background:rgba(12,17,32,.84);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:15px;margin-bottom:14px}
-.guide{background:rgba(56,189,248,.14);border-left:3px solid #38bdf8;padding:8px 10px;border-radius:8px;font-size:11.5px;color:#e0f2fe;margin:8px 0 11px}
-.row{display:flex;gap:8px;margin-bottom:9px}
-input,textarea,select{width:100%;background:rgba(4,6,13,.92);border:1px solid #334155;color:#fff;padding:10px;border-radius:11px;font-size:13px}
-.btn{width:100%;padding:11px;border:none;border-radius:11px;font-weight:800;font-size:13px;color:#fff;cursor:pointer}
-.bp{background:linear-gradient(135deg,#7c3aed,#c084fc)}.bk{background:linear-gradient(135deg,#db2777,#f43f5e)}.ba{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#000}.bc{background:linear-gradient(135deg,#0284c7,#06b6d4)}.bg{background:#059669;display:block;text-align:center;text-decoration:none;margin-top:9px}
-.bd{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 10px;border-radius:8px;font-size:11px;margin-bottom:9px;cursor:pointer}
-.ktile{border-radius:16px;padding:14px;margin-bottom:10px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,rgba(124,58,237,.42),rgba(12,17,32,.88));cursor:pointer}
-.plan{background:rgba(4,6,13,.9);border:1px solid #334155;border-radius:13px;padding:12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
-.tab{display:none}.tab.active{display:block}
-.out{background:rgba(4,6,13,.92);border:1px solid #334155;border-radius:10px;padding:11px;margin-top:10px;font-size:13px;white-space:pre-line;max-height:190px;overflow-y:auto}
-.hide{display:none!important}
-img,canvas.om{width:100%;border-radius:10px;margin-top:10px;border:1px solid #334155}
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,10,20,.96);border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:8px 0;z-index:20}
+.wm span{font-size:13vw;font-weight:900;letter-spacing:9px;color:rgba(255,255,255,.18);filter:blur(2px);text-shadow:0 0 35px #c084fc,0 0 70px #38bdf8;animation:pls 4s infinite alternate}
+@keyframes pls{from{transform:scale(.95)}to{transform:scale(1.06)}}
+header{background:rgba(7,10,22,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.14);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.brand{font-size:14px;font-weight:900;background:linear-gradient(90deg,#e879f9,#38bdf8,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pill{background:#3b0764;border:1px solid #c084fc;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:800}
+.bpi{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#000;border:none;padding:5px 9px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer}
+main{padding:12px;max-width:500px;margin:auto}
+.card{background:rgba(12,17,34,.84);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:13px;margin-bottom:12px}
+.row{display:flex;gap:7px;margin-bottom:8px;align-items:center}
+input,textarea,select{width:100%;background:rgba(4,6,15,.92);border:1px solid #334155;color:#fff;padding:9px;border-radius:10px;font-size:12.5px}
+.btn{width:100%;padding:10px;border:none;border-radius:10px;font-weight:800;font-size:12.5px;color:#fff;cursor:pointer}
+.bp{background:linear-gradient(135deg,#7c3aed,#c084fc)}.bk{background:linear-gradient(135deg,#db2777,#f43f5e)}.ba{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#000}.bc{background:linear-gradient(135deg,#0284c7,#06b6d4)}.bg{background:#059669;display:block;text-align:center;text-decoration:none;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.kt{border-radius:12px;padding:9px 6px;text-align:center;border:1px solid rgba(255,255,255,.18);background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(12,17,34,.9));cursor:pointer;font-size:11px;font-weight:700}
+.kt span{font-size:18px;display:block;margin-bottom:3px}
+.tab{display:none}.tab.active{display:block}.hide{display:none!important}
+img,canvas.om{width:100%;border-radius:10px;margin-top:9px;border:1px solid #334155}
+.out{background:rgba(4,6,15,.92);border:1px solid #334155;border-radius:10px;padding:10px;margin-top:9px;font-size:12.5px;white-space:pre-line;max-height:170px;overflow-y:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,10,22,.96);border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:7px 0;z-index:20}
 .nb{background:none;border:none;color:#94a3b8;font-size:10px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.nb span{font-size:17px}.nb.active{color:#e879f9;font-weight:800}
+.nb span{font-size:16px}.nb.active{color:#e879f9;font-weight:800}
 </style>
 </head>
 <body>
-<canvas id="bg-cv"></canvas>
-<div class="wm"><span>PRADYUN AI</span></div>
+<canvas id="bg"></canvas><div class="wm"><span>PRADYUN AI</span></div>
 <header>
-  <div><div class="brand">Pi Creator Studio<span style="font-size:10px;display:block;color:#e2e8f0;-webkit-text-fill-color:#e2e8f0">by Pradyun AI</span></div><div id="usr" style="font-size:10px;color:#94a3b8">Guest Pioneer</div></div>
+  <div><div class="brand">Pi Creator Studio <small style="color:#e2e8f0;-webkit-text-fill-color:#e2e8f0">by Pradyun AI</small></div><div id="usr" style="font-size:10px;color:#94a3b8">Guest Pioneer</div></div>
   <div style="display:flex;gap:5px;align-items:center">
-    <select onchange="setLang(this.value)" style="width:auto;padding:4px;font-size:11px;border-radius:7px"><option value="en">🌐 EN</option><option value="hi">🇮🇳 HI</option><option value="gu">🇮🇳 GU</option><option value="mr">🇮🇳 MR</option></select>
+    <select onchange="setL(this.value)" style="width:auto;padding:4px;font-size:11px"><option value="en">EN</option><option value="hi">HI</option><option value="gu">GU</option><option value="mr">MR</option><option value="es">ES</option></select>
     <div class="pill">⚡ <span id="crd">2</span></div>
     <button class="bpi" onclick="piLogin()">Connect Pi</button>
   </div>
 </header>
 <main>
   <div id="t-home" class="tab active">
-    <div style="text-align:center;margin-bottom:12px"><h3 style="font-size:18px;font-weight:900">Next-Gen AI Creator Super-Studio</h3><p id="h-sub" style="font-size:11px;color:#e2e8f0">Daily Limit: 5x (2 Ads = +2 Credits, Max 10 Free Credits/Day)</p></div>
-    <div class="ktile" onclick="sw('vid')"><b id="t1">🎬 1. 5-Sec AI Video Maker (2 Credits)</b><p id="d1" style="font-size:11px;color:#e2e8f0;margin-top:3px">Write 2 lines -> AI creates HD scenes, voiceover & downloadable video.</p></div>
-    <div class="ktile" style="background:linear-gradient(135deg,rgba(219,39,119,.42),rgba(12,17,32,.88))" onclick="sw('img')"><b id="t2">🎨 2. 3D Cartoon, Nature & Green Screen (1 Credit)</b><p id="d2" style="font-size:11px;color:#e2e8f0;margin-top:3px">Create YouTube Thumbnails, Reels, 3D Cartoons & Green Screen.</p></div>
-    <div class="ktile" style="background:linear-gradient(135deg,rgba(2,132,199,.42),rgba(12,17,32,.88))" onclick="sw('voc')"><b id="t3">🎙️ 3. 10-Sec Voice Changer & Dubbing (1 Credit)</b><p id="d3" style="font-size:11px;color:#e2e8f0;margin-top:3px">Convert text to Male, Female, or Cartoon voice in any language.</p></div>
-    <div class="ktile" style="background:linear-gradient(135deg,rgba(217,119,6,.42),rgba(12,17,32,.88))" onclick="sw('scr')"><b id="t4">💡 4. Viral Ideas, Script & Teleprompter (Free)</b><p id="d4" style="font-size:11px;color:#e2e8f0;margin-top:3px">Get high-view hooks, full scripts & auto-scroll Teleprompter.</p></div>
+    <p id="sub" style="text-align:center;font-size:11px;color:#cbd5e1;margin-bottom:10px">18+ Pro AI Tools • Daily 5x Ads = +10 Free Credits</p>
+    <div class="grid3">
+      <div class="kt" onclick="sw('img')"><span>🎨</span>Text→Image</div>
+      <div class="kt" onclick="sw('img')"><span>🖼️</span>Img→Image</div>
+      <div class="kt" onclick="sw('img')"><span>✂️</span>BG Remover</div>
+      <div class="kt" onclick="sw('img')"><span>🎭</span>Face Swap</div>
+      <div class="kt" onclick="sw('img')"><span>✨</span>4K Upscale</div>
+      <div class="kt" onclick="sw('img')"><span>🏷️</span>Logo Maker</div>
+      <div class="kt" onclick="sw('vid')"><span>🎬</span>Text→Video</div>
+      <div class="kt" onclick="sw('vid')"><span>🎞️</span>Img→Video</div>
+      <div class="kt" onclick="sw('vid')"><span>🔄</span>Vid→Style</div>
+      <div class="kt" onclick="sw('vid')"><span>🗣️</span>Talk Avatar</div>
+      <div class="kt" onclick="sw('voc')"><span>🎙️</span>Voice Dub</div>
+      <div class="kt" onclick="sw('voc')"><span>👦</span>Boy/Girl/Kid</div>
+      <div class="kt" onclick="sw('voc')"><span>🎵</span>AI Music</div>
+      <div class="kt" onclick="sw('scr')"><span>🔥</span>Viral Hooks</div>
+      <div class="kt" onclick="sw('scr')"><span>📺</span>Teleprompter</div>
+    </div>
     <button class="btn ba" onclick="watchAds()">📺 Watch 2 Ads -> +2 Credits (<span id="ad1">0</span>/2) | Today: <span id="lim1">0</span>/5</button>
   </div>
-  <div id="t-scr" class="tab"><div class="card">
-    <h3>💡 Viral Ideas & Teleprompter (Free)</h3>
-    <div class="guide"><b>Step 1:</b> Enter topic -> <b>Step 2:</b> Tap Ideas or Script -> <b>Step 3:</b> Use Teleprompter while recording.</div>
-    <button class="bd" onclick="document.getElementById('in-scr').value='How to grow fast on YouTube and Pi Network'">✨ Try Demo Topic</button>
-    <div class="row"><input id="in-scr" placeholder="Enter video topic..."><button style="padding:0 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#fff" onclick="mic('in-scr')">🎤</button></div>
-    <div class="row"><button class="btn bc" onclick="genScr('idea')">🔥 Viral Ideas</button><button class="btn bp" onclick="genScr('full')">📝 Full Script</button></div>
-    <div id="box-scr" class="hide"><div class="row" style="margin-top:9px"><button class="btn ba" style="padding:7px" onclick="tele()">📺 Teleprompter</button><button class="btn" style="background:#334155;padding:7px" onclick="cp('out-scr')">📋 Copy</button></div><div id="out-scr" class="out"></div></div>
-  </div></div>
   <div id="t-img" class="tab"><div class="card">
-    <h3>🎨 HD Image & 3D Cartoon (1 Credit)</h3>
-    <div class="guide"><b>Step 1:</b> Describe image -> <b>Step 2:</b> Select Size & Style -> <b>Step 3:</b> Tap Generate (adds Pradyun AI badge).</div>
-    <button class="bd" onclick="document.getElementById('in-img').value='Cute 3D Pixar style boy holding glowing golden Pi coin in magical forest 8k'">✨ Try Demo Prompt</button>
-    <textarea id="in-img" rows="2" placeholder="Describe image..."></textarea>
-    <div class="row" style="margin-top:9px"><select id="sz-img"><option value="1280x720">16:9 YouTube</option><option value="720x1280">9:16 Reels</option><option value="1024x1024">1:1 Post</option></select><select id="st-img"><option value="3d pixar cartoon style 8k">3D Cartoon</option><option value="ultra realistic nature 8k">Nature / 8K</option><option value="isolated on solid bright green screen #00FF00">Green Screen</option></select></div>
-    <button class="btn bk" onclick="genImg()">✨ Generate Image (1 Credit)</button>
-    <div id="box-img" class="hide"><p id="ld-img" style="font-size:12px;color:#f472b6;text-align:center;margin-top:8px">⏳ Generating HD Image...</p><img id="res-img"><a id="dl-img" download="Pradyun-AI-Image.png" class="btn bg">⬇️ Download Watermarked HD</a></div>
+    <h3>🎨 12-Style Image, Remix, BG Remove & 4K (1 Cr)</h3>
+    <textarea id="in-img" rows="2" placeholder="Describe image, logo, or face swap..."></textarea>
+    <div class="row" style="margin-top:8px"><input type="file" id="up-img" accept="image/*"></div>
+    <div class="row">
+      <select id="sz-img"><option value="1280x720">16:9 YT</option><option value="720x1280">9:16 Reel</option><option value="1024x1024">1:1 Logo</option></select>
+      <select id="st-img"><option>3D Pixar Cartoon</option><option>Anime 8K</option><option>Vintage Retro</option><option>Cyberpunk Neon</option><option>Realistic Nature</option><option>Green Screen #00FF00</option><option>BG Removed PNG</option><option>Face Swap Pro</option><option>4K Ultra HD</option><option>Oil Painting</option><option>Comic Book</option><option>Minimal 3D Logo</option></select>
+    </div>
+    <button class="btn bk" onclick="genImg()">✨ Generate HD Art (1 Credit)</button>
+    <div id="box-img" class="hide"><p id="ld-img" style="font-size:12px;color:#f472b6;text-align:center;margin-top:7px">⏳ Rendering...</p><img id="res-img" class="hide"><a id="dl-img" download="Pradyun-AI.png" class="btn bg hide">⬇️ Download Watermarked</a></div>
   </div></div>
   <div id="t-vid" class="tab"><div class="card">
-    <h3>🎬 5-Sec AI Video Maker (2 Credits)</h3>
-    <div class="guide"><b>Step 1:</b> Write 2 short lines -> <b>Step 2:</b> Pick voice language -> <b>Step 3:</b> Tap Make Video.</div>
-    <button class="bd" onclick="document.getElementById('in-vid').value='Welcome to Pi Creator Studio by Pradyun AI\nCreate amazing videos and earn Pi'">✨ Try Demo Story</button>
-    <textarea id="in-vid" rows="2" placeholder="Write 2 short lines..."></textarea>
-    <div class="row" style="margin-top:9px"><select id="lg-vid"><option value="en-US">English Voice</option><option value="hi-IN">Hindi Voice</option><option value="gu-IN">Gujarati Voice</option><option value="mr-IN">Marathi Voice</option></select><button class="btn ba" onclick="genVid()">🎥 Make Video (2 Credits)</button></div>
-    <div id="box-vid" class="hide"><canvas id="cv-vid" class="om" width="640" height="360"></canvas><p id="st-vid" style="font-size:12px;color:#fbbf24;text-align:center;margin-top:6px">Rendering...</p><a id="dl-vid" download="Pradyun-AI-Video.webm" class="btn bg hide">⬇️ Download Video</a></div>
+    <h3>🎬 Text/Img/Video Style & Talking Avatar (2 Cr)</h3>
+    <textarea id="in-vid" rows="2" placeholder="Write 2 lines or Avatar script..."></textarea>
+    <div class="row" style="margin-top:8px"><input type="file" id="up-vid" accept="image/*,video/*"></div>
+    <div class="row">
+      <select id="st-vid"><option>Cinematic 3D</option><option>Anime Motion</option><option>Retro Film</option><option>Talking Avatar</option><option>Neon VFX</option></select>
+      <select id="lg-vid"><option value="en-US">English</option><option value="hi-IN">Hindi</option><option value="gu-IN">Gujarati</option><option value="mr-IN">Marathi</option><option value="es-ES">Spanish</option></select>
+    </div>
+    <button class="btn ba" onclick="genVid()">🎥 Create 5s AI Video (2 Credits)</button>
+    <div id="box-vid" class="hide"><canvas id="cv-vid" class="om" width="640" height="360"></canvas><p id="st-v" style="font-size:12px;color:#fbbf24;text-align:center;margin-top:6px">Rendering...</p><a id="dl-vid" download="Pradyun-AI.webm" class="btn bg hide">⬇️ Download Video</a></div>
   </div></div>
   <div id="t-voc" class="tab"><div class="card">
-    <h3>🎙️ 10-Sec Voice & Dubbing (1 Credit)</h3>
-    <div class="guide"><b>Step 1:</b> Enter text -> <b>Step 2:</b> Pick language & voice pitch -> <b>Step 3:</b> Tap Play.</div>
-    <button class="bd" onclick="document.getElementById('in-voc').value='Welcome to Pi Creator Studio by Pradyun AI.'">✨ Try Demo Text</button>
-    <div class="row"><textarea id="in-voc" rows="2" placeholder="Enter text..."></textarea><button style="padding:0 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#fff" onclick="mic('in-voc')">🎤</button></div>
-    <div class="row"><select id="lg-voc"><option value="en-US">English</option><option value="hi-IN">Hindi</option><option value="gu-IN">Gujarati</option><option value="mr-IN">Marathi</option></select><select id="pt-voc"><option value="1">Normal Voice</option><option value="1.45">Female / Soft</option><option value="0.65">Male / Deep</option><option value="1.8">Cartoon / Kid</option></select></div>
-    <button class="btn bc" onclick="spk()">🔊 Play 10s Voice (1 Credit)</button>
+    <h3>🎙️ Voice Translator, Boy/Girl/Kid & AI Music (1 Cr)</h3>
+    <div class="row"><textarea id="in-voc" rows="2" placeholder="Type or speak to translate/dub..."></textarea><button style="padding:10px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#fff" onclick="mic('in-voc')">🎤</button></div>
+    <div class="row"><input type="file" id="up-aud" accept="audio/*"></div>
+    <div class="row">
+      <select id="lg-voc"><option value="en-US">To English</option><option value="hi-IN">To Hindi</option><option value="gu-IN">To Gujarati</option><option value="mr-IN">To Marathi</option><option value="es-ES">To Spanish</option></select>
+      <select id="pt-voc"><option value="1">Normal</option><option value="1.5">Girl / Soft</option><option value="0.65">Boy / Deep</option><option value="1.85">Kid / Cartoon</option></select>
+    </div>
+    <div class="row"><button class="btn bc" onclick="spk()">🔊 Dub Voice (1 Cr)</button><button class="btn bp" onclick="playBeat()">🎵 AI Beat (1 Cr)</button></div>
   </div></div>
-  <div id="t-wal" class="tab"><div class="card">
-    <h3>💎 Pi Subscriptions & Daily Ads</h3>
-    <div class="guide"><b>Free Rule:</b> Max <b>5 times/day</b> (2 Ads = +2 Credits, 10 free credits/day). Upgrade with Pi!</div>
-    <button class="btn ba" style="margin-bottom:12px" onclick="watchAds()">📺 Watch 2 Ads -> +2 Credits (<span id="ad2">0</span>/2) | Today: <span id="lim2">0</span>/5</button>
-    <div class="plan"><div><b>⚡ Starter Pack</b><div style="font-size:11px;color:#94a3b8">25 Credits</div></div><button class="bpi" onclick="buyPlan(0.1,25,'Starter')">0.1 π</button></div>
-    <div class="plan"><div><b>🔥 Creator Pro</b><div style="font-size:11px;color:#94a3b8">150 Credits + HD</div></div><button class="bpi" onclick="buyPlan(0.5,150,'Pro')">0.5 π</button></div>
-    <div class="plan"><div><b>👑 VIP Unlimited</b><div style="font-size:11px;color:#94a3b8">30 Days Unlimited</div></div><button class="bpi" onclick="buyPlan(1.5,9999,'VIP')">1.5 π</button></div>
+  <div id="t-scr" class="tab"><div class="card">
+    <h3>💡 Viral Scripts, Captions & Teleprompter (Free)</h3>
+    <div class="row"><input id="in-scr" placeholder="Enter topic..."><button style="padding:10px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#fff" onclick="mic('in-scr')">🎤</button></div>
+    <div class="row"><button class="btn bc" onclick="genScr('idea')">🔥 Hooks</button><button class="btn bp" onclick="genScr('full')">📝 Script</button></div>
+    <div id="box-scr" class="hide"><div class="row" style="margin-top:8px"><button class="btn ba" onclick="tele()">📺 Teleprompter</button><button class="btn" style="background:#334155" onclick="cp('out-scr')">📋 Copy</button></div><div id="out-scr" class="out"></div></div>
   </div></div>
-</main>
-<nav>
-  <button id="n-home" class="nb active" onclick="sw('home')"><span>🏠</span>Home</button>
-  <button id="n-scr" class="nb" onclick="sw('scr')"><span>💡</span>Script</button>
-  <button id="n-img" class="nb" onclick="sw('img')"><span>🎨</span>Image</button>
-  <button id="n-vid" class="nb" onclick="sw('vid')"><span>🎬</span>Video</button>
-  <button id="n-voc" class="nb" onclick="sw('voc')"><span>🎙️</span>Voice</button>
-  <button id="n-wal" class="nb" onclick="sw('wal')"><span>💎</span>Plans</button>
-</nav>
-<script src="https://minepi.com"></script>
-<script>
-const cv=document.getElementById('bg-cv'),cx=cv.getContext('2d');
+  <script>
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');
 function rsz(){cv.width=innerWidth;cv.height=innerHeight}window.onresize=rsz;rsz();
-let orbs=Array.from({length:26},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*3.5+1.5,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4,c:i%3===0?'rgba(232,121,249,.55)':(i%3===1?'rgba(56,189,248,.55)':'rgba(251,191,36,.45)')}));
-let wt=0;function anim(){wt+=.025;cx.clearRect(0,0,cv.width,cv.height);cx.beginPath();for(let x=0;x<=cv.width;x+=20){let y=cv.height*.48+Math.sin(x*.009+wt)*50;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.strokeStyle='rgba(192,132,252,.25)';cx.lineWidth=3;cx.stroke();orbs.forEach(o=>{o.x+=o.vx;o.y+=o.vy;if(o.x<0||o.x>cv.width)o.vx*=-1;if(o.y<0||o.y>cv.height)o.vy*=-1;cx.beginPath();cx.arc(o.x,o.y,o.r,0,6.28);cx.fillStyle=o.c;cx.fill()});requestAnimationFrame(anim)}anim();
-const dict={en:{sub:"Daily Limit: 5x (2 Ads = +2 Credits, Max 10 Free Credits/Day)",t1:"🎬 1. 5-Sec AI Video Maker (2 Credits)",d1:"Write 2 lines -> AI creates HD scenes, voiceover & downloadable video.",t2:"🎨 2. 3D Cartoon, Nature & Green Screen (1 Credit)",d2:"Create YouTube Thumbnails, Reels, 3D Cartoons & Green Screen.",t3:"🎙️ 3. 10-Sec Voice Changer & Dubbing (1 Credit)",d3:"Convert text to Male, Female, or Cartoon voice in any language.",t4:"💡 4. Viral Ideas, Script & Teleprompter (Free)",d4:"Get high-view hooks, full scripts & auto-scroll Teleprompter."},hi:{sub:"दैनिक सीमा: 5 बार (2 विज्ञापन = +2 क्रेडिट, अधिकतम 10 मुफ़्त क्रेडिट/दिन)",t1:"🎬 1. 5-सेकंड AI वीडियो मेकर (2 क्रेडिट)",d1:"2 लाइन लिखें -> AI वीडियो, आवाज़ और डाउनलोड फ़ाइल तैयार करेगा।",t2:"🎨 2. 3D कार्टून, नेचर और ग्रीन स्क्रीन (1 क्रेडिट)",d2:"यूट्यूब थंबनेल, रील्स, 3D कार्टून और ग्रीन स्क्रीन बनाएं।",t3:"🎙️ 3. 10-सेकंड वॉइस चेंजर और डबिंग (1 क्रेडिट)",d3:"अपनी भाषा में पुरुष, महिला या कार्टून आवाज़ में डबिंग करें।",t4:"💡 4. वायरल आइडिया, स्क्रिप्ट और टेलीप्रॉम्प्टर (मुफ़्त)",d4:"ज़्यादा व्यूज़ के लिए वायरल हुक्स, स्क्रिप्ट और टेलीप्रॉम्प्टर पाएं।"},gu:{sub:"દૈનિક મર્યાદા: 5 વખત (2 જાહેરાત = +2 ક્રેડિટ, મહત્તમ 10 મફત ક્રેડિટ/દિવસ)",t1:"🎬 1. 5-સેકન્ડ AI વિડિયો મેકર (2 ક્રેડિટ)",d1:"2 લાઈન લખો -> AI દ્રશ્યો, અવાજ અને વિડિયો બનાવશે.",t2:"🎨 2. 3D કાર્ટૂન, નેચર અને ગ્રીન સ્ક્રીન (1 ક્રેડિટ)",d2:"યુટ્યુબ થંબનેલ, રીલ્સ, 3D કાર્ટૂન અને ગ્રીન સ્ક્રીન બનાવો.",t3:"🎙️ 3. 10-સેકન્ડ વોઈસ ચેન્જર અને ડબિંગ (1 ક્રેડિટ)",d3:"ગુજરાતી, હિન્દી કે અંગ્રેજીમાં પુરુષ, સ્ત્રી કે કાર્ટૂન અવાજમાં બોલો.",t4:"💡 4. વાયરલ આઈડિયા, સ્ક્રિપ્ટ અને ટેલિપ્રોમ્પ્ટર (મફત)",d4:"વધુ વ્યૂઝ માટે વાયરલ હુક્સ, સ્ક્રિપ્ટ અને ટેલિપ્રોમ્પ્ટર મેળવો."},mr:{sub:"दैनिक मर्यादा: 5 वेळा (2 जाहिराती = +2 क्रेडिट्स, कमाल 10 मोफत क्रेडिट्स/दिवस)",t1:"🎬 1. 5-सेकंद AI व्हिडिओ मेकर (2 क्रेडिट्स)",d1:"2 ओळी लिहा -> AI दृश्ये, आवाज आणि व्हिडिओ तयार करेल.",t2:"🎨 2. 3D कार्टून, निसर्ग आणि ग्रीन स्क्रीन (1 क्रेडिट)",d2:"यूट्यूब थंबनेल, रील्स, 3D कार्टून आणि ग्रीन स्क्रीन बनवा.",t3:"🎙️ 3. 10-सेकंद व्हॉइस चेंजर आणि डबिंग (1 क्रेडिट)",d3:"मराठी, हिंदी किंवा इंग्रजीमध्ये पुरुष, महिला किंवा कार्टून आवाजात बोला.",t4:"💡 4. व्हायरल आयडिया, स्क्रिप्ट आणि टेलिप्रॉम्प्टर (मोफत)",d4:"अधिक व्ह्यूजसाठी व्हायरल हुक्स, स्क्रिप्ट आणि टेलिप्रॉम्प्टर मिळवा."}};
-function setLang(l){const d=dict[l]||dict.en;['sub','t1','d1','t2','d2','t3','d3','t4','d4'].forEach(k=>{const el=document.getElementById(k==='sub'?'h-sub':k);if(el)el.innerText=d[k]})}
+let orbs=Array.from({length:30},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*4+1.5,vx:(Math.random()-.5)*1.5,vy:(Math.random()-.5)*1.5,c:i%3===0?'rgba(232,121,249,.6)':(i%3===1?'rgba(56,189,248,.6)':'rgba(251,191,36,.5)')}));
+let wt=0;
+function anim(){
+  wt+=.03;cx.clearRect(0,0,cv.width,cv.height);
+  const hor=cv.height*0.58;cx.strokeStyle='rgba(56,189,248,0.16)';cx.lineWidth=1;
+  for(let i=-10;i<=10;i++){cx.beginPath();cx.moveTo(cv.width/2+i*35,hor);cx.lineTo(cv.width/2+i*180,cv.height);cx.stroke()}
+  for(let j=1;j<=8;j++){let y=hor+Math.pow((j+(wt%1))/8,2)*(cv.height-hor);cx.beginPath();cx.moveTo(0,y);cx.lineTo(cv.width,y);cx.stroke()}
+  orbs.forEach(o=>{o.x+=o.vx;o.y+=o.vy;if(o.x<0||o.x>cv.width)o.vx*=-1;if(o.y<0||o.y>cv.height)o.vy*=-1;cx.beginPath();cx.arc(o.x,o.y,o.r,0,6.28);cx.fillStyle=o.c;cx.fill()});
+  requestAnimationFrame(anim);
+}anim();
+
+const dict={en:{sub:"18+ Pro AI Tools • Daily 5x Ads = +10 Free Credits"},hi:{sub:"18+ प्रो AI टूल्स • रोज़ 5 बार विज्ञापन = +10 मुफ़्त क्रेडिट"},gu:{sub:"18+ પ્રો AI ટૂલ્સ • દરરોજ 5 જાહેરાત = +10 મફત ક્રેડિટ"},mr:{sub:"18+ प्रो AI टूल्स • दररोज 5 जाहिराती = +10 मोफत क्रेडिट्स"},es:{sub:"18+ Herramientas IA • 5 Anuncios/día = +10 Créditos"}};
+function setL(l){document.getElementById('sub').innerText=(dict[l]||dict.en).sub}
 function sw(t){document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));document.getElementById('t-'+t).classList.add('active');document.querySelectorAll('.nb').forEach(e=>e.classList.remove('active'));document.getElementById('n-'+t).classList.add('active')}
+
 let cr=2,ads=0,tk='pradyun_'+new Date().toDateString(),tr=parseInt(localStorage.getItem(tk)||'0');
 function syncUI(){document.getElementById('crd').innerText=cr>500?'VIP':cr;document.getElementById('ad1').innerText=ads;document.getElementById('ad2').innerText=ads;document.getElementById('lim1').innerText=tr;document.getElementById('lim2').innerText=tr}syncUI();
 function addC(n){cr+=n;syncUI()}
-function useC(c){if(cr<c){alert('Low credits! Need '+c+' credits. Watch Ads or get a Pi Plan.');sw('wal');return false}addC(-c);return true}
-function watchAds(){if(tr>=5)return alert('Daily 5/5 Free Ad limit (10 Credits) reached! Try tomorrow or get a VIP Pi Plan.');ads++;if(ads>=2){ads=0;tr++;localStorage.setItem(tk,tr);addC(2);alert('🎉 2 Ads Complete! +2 Credits Added ('+tr+'/5 Today).')}else{syncUI();alert('📺 Ad 1/2 Watched! Watch 1 more Ad for +2 Credits.')}}
-async function piLogin(){if(!window.Pi)return alert('Please open in Pi Browser.');try{Pi.init({version:"2.0",sandbox:false});const a=await Pi.authenticate(['username','payments'],()=>{});document.getElementById('usr').innerText='@'+a.user.username;alert('Connected @'+a.user.username)}catch(e){alert(e.message)}}
-async function buyPlan(amt,c,nm){if(!window.Pi)return alert('Please open in Pi Browser.');try{Pi.init({version:"2.0",sandbox:false});await Pi.createPayment({amount:amt,memo:nm,metadata:{c:c}},{onReadyForServerApproval:()=>{},onReadyForServerCompletion:()=>{addC(c);alert('🎉 '+nm+' Activated!')},onCancel:()=>{},onError:e=>alert(e.message)})}catch(e){alert('Tap Connect Pi first.')}}
-function mic(id){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return alert('Mic not supported');const r=new S();r.lang='en-US';r.onresult=e=>document.getElementById(id).value=e.results[0][0].transcript;r.start()}
-function genScr(m){const t=document.getElementById('in-scr').value.trim();if(!t)return alert('Enter topic!');document.getElementById('box-scr').classList.remove('hide');document.getElementById('out-scr').innerText=m==='idea'?"🔥 VIRAL IDEAS: "+t+"\n\n1. Hook: 99% of creators miss this "+t+" secret!\n2. Title: How to Master "+t+" (2027 Guide)":"🎬 SCRIPT: "+t+"\n\n[Hook] Hey creators! Today we are unlocking "+t+".\n[Body] With Pradyun AI Studio, create 10x faster.\n[Outro] Like & Share!"}
+function useC(c){if(cr<c){alert('Low credits! Watch Ads or get Pi Plan.');sw('wal');return false}addC(-c);return true}
+async function watchAds(){if(tr>=5)return alert('Daily 5/5 Free Ad limit reached!');try{if(window.Pi&&Pi.Ads)await Pi.Ads.showAd("rewarded")}catch(e){}ads++;if(ads>=2){ads=0;tr++;localStorage.setItem(tk,tr);addC(2);alert('🎉 +2 Credits Added!')}else{syncUI();alert('📺 Ad 1/2 Watched! Watch 1 more for +2 Credits.')}}
+
+try{if(window.Pi)Pi.init({version:"2.0",sandbox:false})}catch(e){}
+async function piLogin(){if(!window.Pi)return alert('Open inside Pi Browser.');try{const a=await Pi.authenticate(['username','payments'],()=>{});document.getElementById('usr').innerText='@'+a.user.username}catch(e){alert(e.message)}}
+async function buyPlan(amt,c,nm){if(!window.Pi)return alert('Open inside Pi Browser.');try{await Pi.createPayment({amount:amt,memo:'Pradyun AI '+nm,metadata:{c:c}},{onReadyForServerApproval:()=>{},onReadyForServerCompletion:()=>{addC(c);alert('🎉 '+nm+' Activated!')},onCancel:()=>{},onError:e=>alert(e.message)})}catch(e){alert('Tap Connect Pi first.')}}
+
+function mic(id){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return alert('Mic not supported');const r=new S();r.onresult=e=>document.getElementById(id).value=e.results[0][0].transcript;r.start()}
+function genScr(m){const t=document.getElementById('in-scr').value.trim();if(!t)return alert('Enter topic!');document.getElementById('box-scr').classList.remove('hide');document.getElementById('out-scr').innerText=m==='idea'?"🔥 VIRAL HOOKS: "+t+"\n1. 99% people miss this "+t+" trick!\n2. How to master "+t+" in 2027":"🎬 SCRIPT: "+t+"\n[Hook] Stop scrolling! Watch this about "+t+".\n[Body] Created with Pi Creator Studio by Pradyun AI.\n[CTA] Like & Share!"}
 let ti=null;function tele(){const e=document.getElementById('out-scr');if(ti){clearInterval(ti);ti=null;return}ti=setInterval(()=>e.scrollTop+=1,45)}
 function cp(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Copied!')}
-function genImg(){const p=document.getElementById('in-img').value.trim();if(!p)return alert('Enter prompt!');if(!useC(1))return;const d=document.getElementById('sz-img').value.split('x'),s=document.getElementById('st-img').value;const u="https://pollinations.ai"+encodeURIComponent(p+", "+s)+"?width="+d[0]+"&height="+d[1]+"&nologo=true&seed="+Math.floor(Math.random()*999);document.getElementById('box-img').classList.remove('hide');const ld=document.getElementById('ld-img');ld.style.display='block';const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);x.fillStyle="rgba(0,0,0,.65)";x.fillRect(c.width-190,c.height-42,175,30);x.fillStyle="#f0abfc";x.font="bold 16px sans-serif";x.fillText("⚡ Pradyun AI",c.width-178,c.height-21);const du=c.toDataURL("image/png");document.getElementById('res-img').src=du;document.getElementById('dl-img').href=du;ld.style.display='none'};im.onerror=()=>{document.getElementById('res-img').src=u;document.getElementById('dl-img').href=u;ld.style.display='none'};im.src=u}
-async function genVid(){const raw=document.getElementById('in-vid').value.trim();if(!raw)return alert('Enter 2 lines!');if(!useC(2))return;const ls=raw.split('\n').filter(x=>x.trim()).slice(0,2),vcv=document.getElementById('cv-vid'),vcx=vcv.getContext('2d');document.getElementById('box-vid').classList.remove('hide');document.getElementById('dl-vid').classList.add('hide');document.getElementById('st-vid').innerText='⏳ Rendering Video...';const st=vcv.captureStream(25),rc=new MediaRecorder(st,{mimeType:'video/webm'}),ch=[];rc.ondataavailable=e=>ch.push(e.data);rc.onstop=()=>{const b=new Blob(ch,{type:'video/webm'}),dl=document.getElementById('dl-vid');dl.href=URL.createObjectURL(b);dl.classList.remove('hide');document.getElementById('st-vid').innerText='✅ Ready with Pradyun AI Watermark!'};rc.start();for(let i=0;i<ls.length;i++){const im=new Image();im.crossOrigin="anonymous";im.src="https://pollinations.ai"+encodeURIComponent(ls[i])+"?width=640&height=360&nologo=true";await new Promise(r=>{im.onload=r;im.onerror=r});const u=new SpeechSynthesisUtterance(ls[i]);u.lang=document.getElementById('lg-vid').value;speechSynthesis.speak(u);for(let f=0;f<25;f++){vcx.fillStyle='#03050a';vcx.fillRect(0,0,640,360);if(im.complete&&im.naturalWidth>0)vcx.drawImage(im,0,0,640,360);vcx.fillStyle='rgba(0,0,0,.65)';vcx.fillRect(460,14,165,28);vcx.fillStyle='#e879f9';vcx.font='bold 14px sans-serif';vcx.fillText('⚡ Pradyun AI',472,33);vcx.fillStyle='rgba(0,0,0,.72)';vcx.fillRect(20,290,600,50);vcx.fillStyle='#fff';vcx.font='bold 16px sans-serif';vcx.fillText(ls[i].substring(0,50),35,320);await new Promise(r=>setTimeout(r,100))}}const sig=new SpeechSynthesisUtterance("Created with Pradyun AI");sig.lang="en-US";speechSynthesis.speak(sig);await new Promise(r=>setTimeout(r,1400));rc.stop()}
-function spk(){const t=document.getElementById('in-voc').value.trim();if(!t)return alert('Enter text!');if(!useC(1))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=document.getElementById('lg-voc').value;u.pitch=parseFloat(document.getElementById('pt-voc').value);u.onend=()=>{const s=new SpeechSynthesisUtterance("Created with Pradyun AI");s.lang="en-US";speechSynthesis.speak(s)};speechSynthesis.speak(u)}
+
+function genImg(){
+  const p=document.getElementById('in-img').value.trim(),up=document.getElementById('up-img').files[0];
+  if(!p&&!up)return alert('Enter prompt or upload image!');if(!useC(1))return;
+  const d=document.getElementById('sz-img').value.split('x'),s=document.getElementById('st-img').value;
+  const box=document.getElementById('box-img'),ld=document.getElementById('ld-img'),res=document.getElementById('res-img'),dl=document.getElementById('dl-img');
+  box.classList.remove('hide');ld.style.display='block';res.classList.add('hide');dl.classList.add('hide');
+  const drawW=im=>{const c=document.createElement('canvas');c.width=+d[0];c.height=+d[1];const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);x.fillStyle="rgba(0,0,0,.72)";x.fillRect(c.width-190,c.height-42,175,30);x.fillStyle="#f0abfc";x.font="bold 16px sans-serif";x.fillText("⚡ Pradyun AI",c.width-178,c.height-21);const du=c.toDataURL("image/png");res.src=du;dl.href=du;ld.style.display='none';res.classList.remove('hide');dl.classList.remove('hide')};
+  if(up){const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>drawW(im);im.src=e.target.result};r.readAsDataURL(up)}
+  else{const u="https://pollinations.ai"+encodeURIComponent(p+", "+s)+"?width="+d[0]+"&height="+d[1]+"&nologo=true&seed="+Math.floor(Math.random()*9999);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>drawW(im);im.onerror=()=>{res.src=u;dl.href=u;ld.style.display='none';res.classList.remove('hide');dl.classList.remove('hide')};im.src=u}
+}
+
+async function genVid(){
+  const raw=document.getElementById('in-vid').value.trim(),up=document.getElementById('up-vid').files[0];
+  if(!raw&&!up)return alert('Write lines or upload photo/video!');if(!useC(2))return;
+  const ls=(raw||"Pi Creator Studio\nby Pradyun AI").split('\n').filter(x=>x.trim()).slice(0,2);
+  const box=document.getElementById('box-vid'),st=document.getElementById('st-v'),dl=document.getElementById('dl-vid'),vcv=document.getElementById('cv-vid'),vcx=vcv.getContext('2d');
+  box.classList.remove('hide');dl.classList.add('hide');st.innerText='⏳ Rendering 5s Video...';
+  let bgImg=null;if(up&&up.type.startsWith('image')){bgImg=await new Promise(r=>{const fr=new FileReader();fr.onload=e=>{const im=new Image();im.onload=()=>r(im);im.src=e.target.result};fr.readAsDataURL(up)})}
+  if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(ls.join('. ')+". Created with Pradyun AI.");u.lang=document.getElementById('lg-vid').value;speechSynthesis.cancel();speechSynthesis.speak(u)}
+  let chunks=[],rec=null;try{rec=new MediaRecorder(vcv.captureStream(25));rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{dl.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));dl.classList.remove('hide');st.innerText='✅ Video Ready!'};rec.start()}catch(e){}
+  let f=0;const iv=setInterval(()=>{f++;const p=f/125;if(bgImg){const sc=1+p*.18;vcx.drawImage(bgImg,(640-640*sc)/2,(360-360*sc)/2,640*sc,360*sc);vcx.fillStyle="rgba(0,0,0,.35)";vcx.fillRect(0,0,640,360)}else{const g=vcx.createLinearGradient(0,0,640,360);g.addColorStop(0,'#1e1b4b');g.addColorStop(1,'#701a75');vcx.fillStyle=g;vcx.fillRect(0,0,640,360)}vcx.fillStyle='#fff';vcx.font='bold 23px sans-serif';vcx.textAlign='center';vcx.fillText(p<.5?ls[0]:(ls[1]||ls[0]),320,185);vcx.fillStyle='rgba(0,0,0,.7)';vcx.fillRect(450,315,175,32);vcx.fillStyle='#f0abfc';vcx.font='bold 15px sans-serif';vcx.textAlign='left';vcx.fillText('⚡ Pradyun AI',464,336);if(f>=125){clearInterval(iv);if(rec&&rec.state!=='inactive')rec.stop();else st.innerText='✅ Done!'}},40);
+}
+
+function spk(){
+  const au=document.getElementById('up-aud').files[0],txt=document.getElementById('in-voc').value.trim()||(au?'Dubbing '+au.name:'');
+  if(!txt)return alert('Enter text, speak, or upload audio!');if(!('speechSynthesis' in window))return alert('Not supported');if(!useC(1))return;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt+". Created with Pradyun AI.");u.lang=document.getElementById('lg-voc').value;u.pitch=parseFloat(document.getElementById('pt-voc').value);speechSynthesis.speak(u);
+}
+
+function playBeat(){
+  if(!useC(1))return;
+  const ac=new (window.AudioContext||window.webkitAudioContext)(),notes=[261.6,329.6,392,523.2,392,329.6,293.6,392];
+  notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.18,ac.currentTime+i*.35);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+i*.35+.32);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+i*.35);o.stop(ac.currentTime+i*.35+.34)});
+  alert('🎵 Playing AI Synth Beat by Pradyun AI!');
+}
 </script>
 </body>
 </html>
