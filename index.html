@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pi Creator Studio by Pradyun AI</title>
-<script src="https://minepi.com"></script>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:#03040b;color:#fff;padding-bottom:82px;overflow-x:hidden}
@@ -102,7 +103,23 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,10,22,.96);border-t
     <div class="row"><button class="btn bc" onclick="genScr('idea')">🔥 Hooks</button><button class="btn bp" onclick="genScr('full')">📝 Script</button></div>
     <div id="box-scr" class="hide"><div class="row" style="margin-top:8px"><button class="btn ba" onclick="tele()">📺 Teleprompter</button><button class="btn" style="background:#334155" onclick="cp('out-scr')">📋 Copy</button></div><div id="out-scr" class="out"></div></div>
   </div></div>
-  <script>
+  <div id="t-wal" class="tab"><div class="card">
+    <h3>💎 Pi Mainnet Plans & Free Ads</h3>
+    <button class="btn ba" style="margin-bottom:10px" onclick="watchAds()">📺 Watch 2 Ads -> +2 Credits (<span id="ad2">0</span>/2) | Today: <span id="lim2">0</span>/5</button>
+    <div class="row" style="justify-content:space-between;background:#04060f;padding:10px;border-radius:10px"><span>⚡ Starter (25 Cr)</span><button class="bpi" onclick="buyPlan(0.1,25,'Starter')">0.1 π</button></div>
+    <div class="row" style="justify-content:space-between;background:#04060f;padding:10px;border-radius:10px"><span>🔥 Pro (150 Cr)</span><button class="bpi" onclick="buyPlan(0.5,150,'Pro')">0.5 π</button></div>
+    <div class="row" style="justify-content:space-between;background:#04060f;padding:10px;border-radius:10px"><span>👑 VIP Unlimited</span><button class="bpi" onclick="buyPlan(1.5,9999,'VIP')">1.5 π</button></div>
+  </div></div>
+</main>
+<nav>
+  <button id="n-home" class="nb active" onclick="sw('home')"><span>🏠</span>Home</button>
+  <button id="n-img" class="nb" onclick="sw('img')"><span>🎨</span>Image</button>
+  <button id="n-vid" class="nb" onclick="sw('vid')"><span>🎬</span>Video</button>
+  <button id="n-voc" class="nb" onclick="sw('voc')"><span>🎙️</span>Voice</button>
+  <button id="n-scr" class="nb" onclick="sw('scr')"><span>💡</span>Script</button>
+  <button id="n-wal" class="nb" onclick="sw('wal')"><span>💎</span>Plans</button>
+</nav>
+<script>
 const cv=document.getElementById('bg'),cx=cv.getContext('2d');
 function rsz(){cv.width=innerWidth;cv.height=innerHeight}window.onresize=rsz;rsz();
 let orbs=Array.from({length:30},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*4+1.5,vx:(Math.random()-.5)*1.5,vy:(Math.random()-.5)*1.5,c:i%3===0?'rgba(232,121,249,.6)':(i%3===1?'rgba(56,189,248,.6)':'rgba(251,191,36,.5)')}));
@@ -126,8 +143,9 @@ function addC(n){cr+=n;syncUI()}
 function useC(c){if(cr<c){alert('Low credits! Watch Ads or get Pi Plan.');sw('wal');return false}addC(-c);return true}
 async function watchAds(){if(tr>=5)return alert('Daily 5/5 Free Ad limit reached!');try{if(window.Pi&&Pi.Ads)await Pi.Ads.showAd("rewarded")}catch(e){}ads++;if(ads>=2){ads=0;tr++;localStorage.setItem(tk,tr);addC(2);alert('🎉 +2 Credits Added!')}else{syncUI();alert('📺 Ad 1/2 Watched! Watch 1 more for +2 Credits.')}}
 
-try{if(window.Pi)Pi.init({version:"2.0",sandbox:false})}catch(e){}
-async function piLogin(){if(!window.Pi)return alert('Open inside Pi Browser.');try{const a=await Pi.authenticate(['username','payments'],()=>{});document.getElementById('usr').innerText='@'+a.user.username}catch(e){alert(e.message)}}
+let piSessionToken=null;window.addEventListener('load',()=>{if(window.Pi)piLogin()});
+async function piLogin(){if(!window.Pi)return alert('Open inside Pi Browser.');try{await Pi.init({version:"2.0"});const a=await Pi.authenticate(["username","payments"],()=>{});const r=await fetch("https://piappengine.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accessToken:a.accessToken})});const d=await r.json();if(d&&d.user&&d.user.username){piSessionToken=d.sessionToken;document.getElementById('usr').innerText='@'+d.user.username;alert('✅ Verified: @'+d.user.username)}}catch(e){console.log(e.message)}}
+  
 async function buyPlan(amt,c,nm){if(!window.Pi)return alert('Open inside Pi Browser.');try{await Pi.createPayment({amount:amt,memo:'Pradyun AI '+nm,metadata:{c:c}},{onReadyForServerApproval:()=>{},onReadyForServerCompletion:()=>{addC(c);alert('🎉 '+nm+' Activated!')},onCancel:()=>{},onError:e=>alert(e.message)})}catch(e){alert('Tap Connect Pi first.')}}
 
 function mic(id){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return alert('Mic not supported');const r=new S();r.onresult=e=>document.getElementById(id).value=e.results[0][0].transcript;r.start()}
