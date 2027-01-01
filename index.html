@@ -5,34 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pradyun AI Studio</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#03050a;color:#f8fafc;padding-bottom:88px;overflow-x:hidden}
-#bg-img{position:fixed;inset:0;z-index:-3;background-size:cover;background-position:center;transition:background-image 1.5s ease-in-out;animation:mv 16s ease-in-out infinite alternate;filter:brightness(.55) saturate(1.3)}
-@keyframes mv{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.14) translate(-2%,-1%)}100%{transform:scale(1.06) translate(2%,1%)}}
-.bg-ov{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 50% 20%,rgba(124,58,237,.25),rgba(3,5,10,.82) 85%)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#03050a;color:#fff;padding-bottom:88px;overflow-x:hidden}
+#bg-img{position:fixed;inset:0;z-index:-3;background-size:cover;background-position:center;transition:background-image 1.2s ease;animation:mv 14s infinite alternate;filter:brightness(.55) saturate(1.35)}
+@keyframes mv{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.15) translate(-2%,-1%)}}
+.bg-ov{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 50% 20%,rgba(124,58,237,.22),rgba(3,5,10,.82) 85%)}
 .wm{position:fixed;inset:0;z-index:-1;display:flex;justify-content:center;align-items:center;pointer-events:none}
-.wm span{font-size:16vw;font-weight:900;letter-spacing:14px;color:rgba(255,255,255,.24);filter:blur(2.5px);text-shadow:0 0 35px #c084fc,0 0 65px #38bdf8;animation:pls 4s infinite alternate}
-@keyframes pls{from{transform:scale(.95);opacity:.75}to{transform:scale(1.06);opacity:1}}
-header{background:rgba(7,10,20,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.12);padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.wm span{font-size:16vw;font-weight:900;letter-spacing:14px;color:rgba(255,255,255,.26);filter:blur(2.5px);text-shadow:0 0 35px #c084fc,0 0 65px #38bdf8}
+header{background:rgba(7,10,20,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12);padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
 .brand{font-size:16px;font-weight:900;background:linear-gradient(90deg,#e879f9,#38bdf8,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.pill{background:rgba(88,28,135,.85);border:1px solid #c084fc;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
-.bpi{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#000;border:none;padding:6px 11px;border-radius:9px;font-weight:800;font-size:12px;cursor:pointer}
+.pill{background:#3b0764;border:1px solid #c084fc;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.bpi{background:#f59e0b;color:#000;border:none;padding:6px 11px;border-radius:9px;font-weight:800;font-size:12px;cursor:pointer}
 main{padding:14px;max-width:480px;margin:auto}
-.card{background:rgba(12,17,32,.78);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:15px;margin-bottom:14px;box-shadow:0 12px 32px rgba(0,0,0,.65)}
-.guide{background:rgba(56,189,248,.14);border-left:3px solid #38bdf8;padding:8px 10px;border-radius:8px;font-size:11.5px;color:#e0f2fe;margin:8px 0 11px;line-height:1.45}
+.card{background:rgba(12,17,32,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:15px;margin-bottom:14px}
+.guide{background:rgba(56,189,248,.14);border-left:3px solid #38bdf8;padding:8px 10px;border-radius:8px;font-size:11.5px;color:#e0f2fe;margin:8px 0 11px}
 .row{display:flex;gap:8px;margin-bottom:9px}
-input,textarea,select{width:100%;background:rgba(4,6,13,.9);border:1px solid #334155;color:#fff;padding:10px;border-radius:11px;font-size:13px;outline:none}
+input,textarea,select{width:100%;background:rgba(4,6,13,.92);border:1px solid #334155;color:#fff;padding:10px;border-radius:11px;font-size:13px}
 .btn{width:100%;padding:11px;border:none;border-radius:11px;font-weight:800;font-size:13px;color:#fff;cursor:pointer}
-.btn:active{transform:scale(.96)}
 .bp{background:linear-gradient(135deg,#7c3aed,#c084fc)}.bk{background:linear-gradient(135deg,#db2777,#f43f5e)}.ba{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#000}.bc{background:linear-gradient(135deg,#0284c7,#06b6d4)}.bg{background:#059669;display:block;text-align:center;text-decoration:none;margin-top:9px}
 .bd{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 10px;border-radius:8px;font-size:11px;margin-bottom:9px;cursor:pointer}
-.ktile{border-radius:16px;padding:15px;margin-bottom:11px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,rgba(124,58,237,.42),rgba(12,17,32,.85));backdrop-filter:blur(10px);cursor:pointer}
+.ktile{border-radius:16px;padding:15px;margin-bottom:11px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,rgba(124,58,237,.42),rgba(12,17,32,.85));cursor:pointer}
 .plan{background:rgba(4,6,13,.9);border:1px solid #334155;border-radius:13px;padding:12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
 .tab{display:none}.tab.active{display:block}
 .out{background:rgba(4,6,13,.92);border:1px solid #334155;border-radius:10px;padding:11px;margin-top:10px;font-size:13px;white-space:pre-line;max-height:190px;overflow-y:auto}
 .hide{display:none!important}
 img,canvas.om{width:100%;border-radius:10px;margin-top:10px;border:1px solid #334155}
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,10,20,.94);backdrop-filter:blur(16px);border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:8px 0;z-index:20}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,10,20,.95);border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:8px 0;z-index:20}
 .nb{background:none;border:none;color:#94a3b8;font-size:10px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .nb span{font-size:17px}.nb.active{color:#e879f9;font-weight:800}
 </style>
@@ -41,52 +39,89 @@ nav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,10,20,.94);backdrop
 <div id="bg-img"></div>
 <div class="bg-ov"></div>
 <div class="wm"><span>PRADYUN</span></div>
-
 <header>
   <div><div class="brand">PRADYUN AI STUDIO</div><div id="usr" style="font-size:11px;color:#cbd5e1">Guest Pioneer</div></div>
   <div style="display:flex;gap:7px;align-items:center"><div class="pill">⚡ <span id="crd">2</span></div><button class="bpi" onclick="piLogin()">Connect Pi</button></div>
 </header>
-
 <main>
-  <!-- PAGE 1: HOME -->
-  <div id="t-home" class="tab active">
-    <div style="text-align:center;margin-bottom:13px">
-      <h3 style="font-size:20px;font-weight:900;background:linear-gradient(90deg,#fff,#e879f9,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Kling & Leonardo AI Studio</h3>
-      <p style="font-size:11.5px;color:#e2e8f0;margin-top:3px">Daily Limit: 5x (2 Ads = +2 Credits, Max 10 Free Credits/Day)</p>
-    </div>
-    <div class="ktile" onclick="sw('vid')"><b>🎬 1. 5-Sec AI Video Maker (2 Credits)</b><p style="font-size:11.5px;color:#e2e8f0;margin-top:4px">Story likhein -> HD scenes + Voiceover ke sath downloadable video banayein.</p></div>
+    <div id="t-home" class="tab active">
+    <div style="text-align:center;margin-bottom:13px"><h3 style="font-size:20px;font-weight:900">Kling & Leonardo AI Studio</h3><p style="font-size:11.5px;color:#e2e8f0">Daily Limit: 5x (2 Ads = +2 Credits, Max 10 Free Credits/Day)</p></div>
+    <div class="ktile" onclick="sw('vid')"><b>🎬 1. 5-Sec AI Video Maker (2 Credits)</b><p style="font-size:11.5px;color:#e2e8f0;margin-top:4px">Story likhein -> HD scenes + Voiceover ke sath video banayein.</p></div>
     <div class="ktile" style="background:linear-gradient(135deg,rgba(219,39,119,.42),rgba(12,17,32,.85))" onclick="sw('img')"><b>🎨 2. 3D Cartoon, Nature & Green Screen (1 Credit)</b><p style="font-size:11.5px;color:#e2e8f0;margin-top:4px">YouTube Thumbnail, Reels, 3D Cartoon aur Green Screen banayein.</p></div>
     <div class="ktile" style="background:linear-gradient(135deg,rgba(2,132,199,.42),rgba(12,17,32,.85))" onclick="sw('voc')"><b>🎙️ 3. 10-Sec Voice Changer & Dubbing (1 Credit)</b><p style="font-size:11.5px;color:#e2e8f0;margin-top:4px">Hindi, English, Gujarati me Male, Female ya Cartoon voice me bolein.</p></div>
     <div class="ktile" style="background:linear-gradient(135deg,rgba(217,119,6,.42),rgba(12,17,32,.85))" onclick="sw('scr')"><b>💡 4. Viral Ideas, Script & Teleprompter (Free)</b><p style="font-size:11.5px;color:#e2e8f0;margin-top:4px">Views badhane ke hooks, script aur camera Teleprompter payein.</p></div>
     <button class="btn ba" onclick="watchAds()">📺 Watch 2 Ads -> +2 Credits (<span id="ad1">0</span>/2) | Today: <span id="lim1">0</span>/5</button>
   </div>
-
-  <!-- PAGE 2: SCRIPT -->
   <div id="t-scr" class="tab"><div class="card">
     <h3>💡 Viral Ideas & Teleprompter (Free)</h3>
-    <div class="guide"><b>Step 1:</b> Topic likhein -> <b>Step 2:</b> Viral Ideas ya Full Script dabayein -> <b>Step 3:</b> Camera ke saamne bolne ke liye Teleprompter chalu karein.</div>
+    <div class="guide"><b>Step 1:</b> Topic likhein -> <b>Step 2:</b> Viral Ideas ya Script dabayein -> <b>Step 3:</b> Teleprompter chalu karein.</div>
     <button class="bd" onclick="document.getElementById('in-scr').value='Pi Network se earning kaise karein'">✨ Try Demo Topic</button>
-    <div class="row"><input id="in-scr" placeholder="Video topic likhein..."><button style="padding:0 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#fff" onclick="mic('in-scr')">🎤</button></div>
+    <div class="row"><input id="in-scr" placeholder="Topic likhein..."><button style="padding:0 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#fff" onclick="mic('in-scr')">🎤</button></div>
     <div class="row"><button class="btn bc" onclick="genScr('idea')">🔥 Viral Ideas</button><button class="btn bp" onclick="genScr('full')">📝 Full Script</button></div>
     <div id="box-scr" class="hide"><div class="row" style="margin-top:9px"><button class="btn ba" style="padding:7px" onclick="tele()">📺 Teleprompter</button><button class="btn" style="background:#334155;padding:7px" onclick="cp('out-scr')">📋 Copy</button></div><div id="out-scr" class="out"></div></div>
   </div></div>
-
-  <!-- PAGE 3: IMAGE -->
   <div id="t-img" class="tab"><div class="card">
     <h3>🎨 HD Image & 3D Cartoon (1 Credit)</h3>
-    <div class="guide"><b>Step 1:</b> Photo ke baare me likhein -> <b>Step 2:</b> Size & Style (3D Cartoon / Nature / Green Screen) chunein -> <b>Step 3:</b> Generate dabayein.</div>
-    <button class="bd" onclick="document.getElementById('in-img').value='Cute 3D Pixar style boy holding glowing golden Pi coin in magical nature forest 8k'">✨ Try Demo Prompt</button>
+    <div class="guide"><b>Step 1:</b> Photo ke baare me likhein -> <b>Step 2:</b> Size & Style chunein -> <b>Step 3:</b> Generate dabayein.</div>
+    <button class="bd" onclick="document.getElementById('in-img').value='Cute 3D Pixar style boy holding glowing Pi coin in magical nature forest 8k'">✨ Try Demo Prompt</button>
     <textarea id="in-img" rows="2" placeholder="Describe image..."></textarea>
     <div class="row" style="margin-top:9px"><select id="sz-img"><option value="1280x720">16:9 YouTube</option><option value="720x1280">9:16 Reels</option><option value="1024x1024">1:1 Post</option></select><select id="st-img"><option value="3d pixar cartoon style 8k">3D Cartoon</option><option value="ultra realistic nature 8k">Nature / 8K</option><option value="isolated on solid bright green screen #00FF00">Green Screen</option></select></div>
     <button class="btn bk" onclick="genImg()">✨ Generate Image (1 Credit)</button>
     <div id="box-img" class="hide"><p id="ld-img" style="font-size:12px;color:#f472b6;text-align:center;margin-top:8px">⏳ AI Image ban rahi hai...</p><img id="res-img" onload="document.getElementById('ld-img').style.display='none'"><a id="dl-img" target="_blank" class="btn bg">⬇️ Open & Download HD</a></div>
   </div></div>
-
-  <!-- PAGE 4: VIDEO -->
   <div id="t-vid" class="tab"><div class="card">
     <h3>🎬 5-Sec AI Video Maker (2 Credits)</h3>
-    <div class="guide"><b>Step 1:</b> 2 chhoti lines likhein (nayi line me) -> <b>Step 2:</b> Voice chunein -> <b>Step 3:</b> Make Video dabayein.</div>
+    <div class="guide"><b>Step 1:</b> 2 chhoti lines likhein -> <b>Step 2:</b> Voice chunein -> <b>Step 3:</b> Make Video dabayein.</div>
     <button class="bd" onclick="document.getElementById('in-vid').value='Welcome to Pradyun AI Studio\nCreate amazing videos and earn Pi'">✨ Try Demo Story</button>
     <textarea id="in-vid" rows="2" placeholder="2 lines likhein..."></textarea>
     <div class="row" style="margin-top:9px"><select id="lg-vid"><option value="hi-IN">Hindi Voice</option><option value="en-US">English Voice</option><option value="gu-IN">Gujarati Voice</option></select><button class="btn ba" onclick="genVid()">🎥 Make Video (2 Credits)</button></div>
-    
+    <div id="box-vid" class="hide"><canvas id="cv-vid" class="om" width="640" height="360"></canvas><p id="st-vid" style="font-size:12px;color:#fbbf24;text-align:center;margin-top:6px">Rendering...</p><a id="dl-vid" download="pradyun-5s.webm" class="btn bg hide">⬇️ Download 5s Video</a></div>
+  </div></div>
+  <div id="t-voc" class="tab"><div class="card">
+    <h3>🎙️ 10-Sec Voice & Dubbing (1 Credit)</h3>
+    <div class="guide"><b>Step 1:</b> Text likhein -> <b>Step 2:</b> Language & Pitch chunein -> <b>Step 3:</b> Play dabayein.</div>
+    <button class="bd" onclick="document.getElementById('in-voc').value='Namaste doston! Pradyun AI Studio me aapka swagat hai.'">✨ Try Demo Text</button>
+    <div class="row"><textarea id="in-voc" rows="2" placeholder="Text likhein..."></textarea><button style="padding:0 12px;border-radius:10px;background:#1e293b;border:1px solid #334155;color:#fff" onclick="mic('in-voc')">🎤</button></div>
+    <div class="row"><select id="lg-voc"><option value="hi-IN">Hindi Dubbing</option><option value="en-US">English Dubbing</option><option value="gu-IN">Gujarati Dubbing</option></select><select id="pt-voc"><option value="1">Normal Voice</option><option value="1.45">Female / Soft</option><option value="0.65">Male / Deep</option><option value="1.8">Cartoon / Kid</option></select></div>
+    <button class="btn bc" onclick="spk()">🔊 Play 10s Voice (1 Credit)</button>
+  </div></div>
+  <div id="t-wal" class="tab"><div class="card">
+    <h3>💎 Pi Subscriptions & Daily Ads</h3>
+    <div class="guide"><b>Free Rule:</b> Din me max <b>5 baar</b> (2 Ads = +2 Credits, total 10 free credits/day). Unlimited ke liye Pi Subscription lein!</div>
+    <button class="btn bg" style="margin-bottom:12px" onclick="watchAds()">📺 Watch 2 Ads -> +2 Credits (<span id="ad2">0</span>/2) | Today: <span id="lim2">0</span>/5</button>
+    <div class="plan"><div><b>⚡ Starter Pack</b><div style="font-size:11px;color:#94a3b8">25 Credits</div></div><button class="bpi" onclick="buyPlan(0.1,25,'Starter')">0.1 π</button></div>
+    <div class="plan" style="border-color:#a855f7"><div><b>🔥 Creator Pro</b><div style="font-size:11px;color:#e879f9">150 Credits + HD</div></div><button class="bpi" onclick="buyPlan(0.5,150,'Pro')">0.5 π</button></div>
+    <div class="plan" style="border-color:#f59e0b"><div><b>👑 VIP Unlimited</b><div style="font-size:11px;color:#fbbf24">30 Days Unlimited</div></div><button class="bpi" onclick="buyPlan(1.5,9999,'VIP')">1.5 π</button></div>
+  </div></div>
+</main>
+<nav>
+  <button id="n-home" class="nb active" onclick="sw('home')"><span>🏠</span>Home</button>
+  <button id="n-scr" class="nb" onclick="sw('scr')"><span>💡</span>Script</button>
+  <button id="n-img" class="nb" onclick="sw('img')"><span>🎨</span>Image</button>
+  <button id="n-vid" class="nb" onclick="sw('vid')"><span>🎬</span>Video</button>
+  <button id="n-voc" class="nb" onclick="sw('voc')"><span>🎙️</span>Voice</button>
+  <button id="n-wal" class="nb" onclick="sw('wal')"><span>💎</span>Plans</button>
+</nav>
+<script src="https://minepi.com"></script>
+<script>
+const bgImgs=["https://pollinations.ai","https://pollinations.ai","https://pollinations.ai"];
+let bi=0;function rotBg(){document.getElementById('bg-img').style.backgroundImage="url('"+bgImgs[bi%bgImgs.length]+"')";bi++}rotBg();setInterval(rotBg,6000);
+function sw(t){rotBg();document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));document.getElementById('t-'+t).classList.add('active');document.querySelectorAll('.nb').forEach(e=>e.classList.remove('active'));document.getElementById('n-'+t).classList.add('active')}
+let cr=2,ads=0,tk='pradyun_'+new Date().toDateString(),tr=parseInt(localStorage.getItem(tk)||'0');
+function syncUI(){document.getElementById('crd').innerText=cr>500?'VIP':cr;document.getElementById('ad1').innerText=ads;document.getElementById('ad2').innerText=ads;document.getElementById('lim1').innerText=tr;document.getElementById('lim2').innerText=tr}syncUI();
+function addC(n){cr+=n;syncUI()}
+function useC(c){if(cr<c){alert('Credits kam hain! '+c+' Credits chahiye. Plans tab me Ads dekhein ya Pi plan lein.');sw('wal');return false}addC(-c);return true}
+function watchAds(){if(tr>=5)return alert('Aaj ki 5/5 Free Ad limit (10 Credits) poori ho chuki hai! Kal try karein ya VIP Pi Plan lein.');ads++;if(ads>=2){ads=0;tr++;localStorage.setItem(tk,tr);addC(2);alert('2 Ads Complete! +2 Credits Added ('+tr+'/5 Today).')}else{syncUI();alert('Ad 1/2 Watched! Ek aur Ad dekhein +2 Credits ke liye.')}}
+async function piLogin(){if(!window.Pi)return alert('Pi Browser me kholein.');try{Pi.init({version:"2.0",sandbox:false});const a=await Pi.authenticate(['username','payments'],()=>{});document.getElementById('usr').innerText='@'+a.user.username;alert('Connected @'+a.user.username)}catch(e){alert(e.message)}}
+async function buyPlan(amt,c,nm){if(!window.Pi)return alert('Subscription ke liye Pi Browser me kholein.');try{Pi.init({version:"2.0",sandbox:false});await Pi.createPayment({amount:amt,memo:nm,metadata:{c:c}},{onReadyForServerApproval:()=>{},onReadyForServerCompletion:()=>{addC(c);alert(nm+' Activated!')},onCancel:()=>{},onError:e=>alert(e.message)})}catch(e){alert('Pehle Connect Pi dabayein.')}}
+function mic(id){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return alert('Mic not supported');const r=new S();r.lang='hi-IN';r.onresult=e=>document.getElementById(id).value=e.results[0][0].transcript;r.start()}
+function genScr(m){const t=document.getElementById('in-scr').value.trim();if(!t)return alert('Topic likhein!');document.getElementById('box-scr').classList.remove('hide');document.getElementById('out-scr').innerText=m==='idea'?"🔥 VIRAL IDEAS: "+t+"\n\n1. Hook: 99% log "+t+" me ye galti karte hain!\n2. Title: "+t+" Ka Sabse Bada Secret":"🎬 SCRIPT: "+t+"\n\n[Hook] Namaste doston! Aaj hum baat karenge "+t+" ke baare me.\n[Body] AI tools se apna kaam 10x fast karein.\n[Outro] Like aur Share karein!"}
+let ti=null;function tele(){const e=document.getElementById('out-scr');if(ti){clearInterval(ti);ti=null;return}ti=setInterval(()=>e.scrollTop+=1,45)}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Copied!')}
+function genImg(){const p=document.getElementById('in-img').value.trim();if(!p)return alert('Prompt likhein!');if(!useC(1))return;const d=document.getElementById('sz-img').value.split('x'),s=document.getElementById('st-img').value;const u="https://pollinations.ai"+encodeURIComponent(p+", "+s)+"?width="+d[0]+"&height="+d[1]+"&nologo=true&seed="+Math.floor(Math.random()*999);document.getElementById('box-img').classList.remove('hide');document.getElementById('ld-img').style.display='block';document.getElementById('res-img').src=u;document.getElementById('dl-img').href=u}
+async function genVid(){const raw=document.getElementById('in-vid').value.trim();if(!raw)return alert('2 lines likhein!');if(!useC(2))return;const ls=raw.split('\n').filter(x=>x.trim()).slice(0,2),cv=document.getElementById('cv-vid'),cx=cv.getContext('2d');document.getElementById('box-vid').classList.remove('hide');document.getElementById('dl-vid').classList.add('hide');document.getElementById('st-vid').innerText='⏳ Rendering 5s Video...';const st=cv.captureStream(25),rc=new MediaRecorder(st,{mimeType:'video/webm'}),ch=[];rc.ondataavailable=e=>ch.push(e.data);rc.onstop=()=>{const b=new Blob(ch,{type:'video/webm'}),dl=document.getElementById('dl-vid');dl.href=URL.createObjectURL(b);dl.classList.remove('hide');document.getElementById('st-vid').innerText='✅ 5s Video Ready!'};rc.start();for(let i=0;i<ls.length;i++){const im=new Image();im.crossOrigin="anonymous";im.src="https://pollinations.ai"+encodeURIComponent(ls[i])+"?width=640&height=360&nologo=true";await new Promise(r=>{im.onload=r;im.onerror=r});const u=new SpeechSynthesisUtterance(ls[i]);u.lang=document.getElementById('lg-vid').value;speechSynthesis.speak(u);for(let f=0;f<25;f++){cx.fillStyle='#03050a';cx.fillRect(0,0,640,360);if(im.complete&&im.naturalWidth>0)cx.drawImage(im,0,0,640,360);cx.fillStyle='rgba(0,0,0,.72)';cx.fillRect(20,290,600,50);cx.fillStyle='#fff';cx.font='bold 16px sans-serif';cx.fillText(ls[i].substring(0,50),35,320);await new Promise(r=>setTimeout(r,100))}}rc.stop()}
+function spk(){const t=document.getElementById('in-voc').value.trim();if(!t)return alert('Text likhein!');if(!useC(1))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=document.getElementById('lg-voc').value;u.pitch=parseFloat(document.getElementById('pt-voc').value);speechSynthesis.speak(u)}
+</script>
+</body>
+</html>
+
