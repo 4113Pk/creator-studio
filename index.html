@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Creator Super-Studio</title>
+  <script src="https://minepi.com"></script>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body { background-color: #090d16; color: #f8fafc; font-family: system-ui, sans-serif; padding-bottom: 85px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .glass { background: rgba(23, 32, 53, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body>
+
+  <header class="glass sticky top-0 z-50 px-4 py-3 flex justify-between items-center">
+    <div>
+      <h1 class="text-base font-extrabold bg-gradient-to-r from-purple-400 via-pink-400 to-amber-400 bg-clip-text text-transparent">AI Creator Super-Studio</h1>
+      <p id="pi-user" class="text-[11px] text-gray-400">Not Connected</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="bg-purple-950 border border-purple-500/40 px-2.5 py-1 rounded-full text-xs font-bold text-purple-200">
+        ⚡ <span id="credit-count">5</span>
+      </span>
+      <button onclick="loginPi()" class="bg-amber-500 active:scale-95 text-black font-bold text-xs px-3 py-1.5 rounded-lg">
+        Connect Pi
+      </button>
+    </div>
+  </header>
+
+  <main class="p-4 max-w-lg mx-auto space-y-4">
+
+    <section id="tab-script" class="tab-content active space-y-4">
+      <div class="glass p-4 rounded-2xl space-y-3">
+        <h2 class="font-bold text-sm text-purple-300">💡 Script, Viral Ideas & Teleprompter</h2>
+        <div class="flex gap-2">
+          <input id="topic-input" type="text" placeholder="Topic likhein ya mic dabakar bolein..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-purple-500" />
+          <button onclick="startVoiceInput('topic-input')" class="bg-slate-800 px-3.5 rounded-xl border border-slate-700 text-lg">🎤</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="generateScript('ideas')" class="bg-indigo-600 py-2.5 rounded-xl text-xs font-bold">🔥 Viral Ideas & Views Tips</button>
+          <button onclick="generateScript('full')" class="bg-purple-600 py-2.5 rounded-xl text-xs font-bold">📝 Full Story / Script</button>
+        </div>
+      </div>
+
+      <div id="script-output-box" class="glass p-4 rounded-2xl hidden space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-emerald-400">Result Ready:</span>
+          <div class="flex gap-2">
+            <button onclick="toggleTeleprompter()" class="text-xs bg-amber-600 px-2.5 py-1 rounded font-bold">📺 Teleprompter</button>
+            <button onclick="copyText('script-result')" class="text-xs bg-slate-800 px-2.5 py-1 rounded">Copy</button>
+          </div>
+        </div>
+        <div id="script-result" class="text-sm text-gray-200 whitespace-pre-line leading-relaxed max-h-60 overflow-y-auto p-2 bg-slate-950/60 rounded-xl"></div>
+      </div>
+    </section>
+
+    <section id="tab-image" class="tab-content space-y-4">
+      <div class="glass p-4 rounded-2xl space-y-3">
+        <h2 class="font-bold text-sm text-pink-300">🎨 AI Image, Thumbnail & Green Screen</h2>
+        <textarea id="img-prompt" rows="2" placeholder="Kya banana hai? (e.g. A futuristic robot holding glowing Pi coin, 4k)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm"></textarea>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <select id="img-ratio" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5">
+            <option value="1280x720">16:9 YouTube Thumbnail</option>
+            <option value="720x1280">9:16 Reels / Shorts</option>
+            <option value="1024x1024">1:1 Square Post</option>
+          </select>
+          <select id="img-style" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5">
+            <option value="ultra realistic, 8k, cinematic lighting">Realistic 8K</option>
+            <option value="3d pixar disney animation style">3D Cartoon</option>
+            <option value="isolated subject on solid bright green screen background #00FF00">Green Screen BG</option>
+          </select>
+        </div>
+        <button onclick="generateImage()" class="w-full bg-pink-600 py-2.5 rounded-xl text-sm font-bold">✨ Generate HD Image</button>
+      </div>
+
+      <div id="image-output-box" class="glass p-4 rounded-2xl hidden text-center space-y-3">
+        <p id="img-loading" class="text-xs text-pink-300 animate-pulse">AI Image ban rahi hai (5-8 sec)...</p>
+        <img id="generated-img" onload="document.getElementById('img-loading').style.display='none'" src="" class="w-full rounded-xl border border-slate-700" />
+        <a id="download-img-btn" href="#" target="_blank" class="inline-block bg-emerald-600 text-xs font-bold px-4 py-2 rounded-xl">⬇️ Open & Save HD Image</a>
+      </div>
+    </section>
+
+    <section id="tab-video" class="tab-content space-y-4">
+      <div class="glass p-4 rounded-2xl space-y-3">
+        <h2 class="font-bold text-sm text-amber-300">🎬 Script-to-Video Maker (Downloadable)</h2>
+        <textarea id="video-script" rows="3" placeholder="Har line me ek scene likhein (Max 4 lines for fast free video)..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm"></textarea>
+        <div class="flex gap-2 text-xs">
+          <select id="video-lang" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5 flex-1">
+            <option value="hi-IN">Voice: Hindi</option>
+            <option value="en-US">Voice: English</option>
+            <option value="gu-IN">Voice: Gujarati</option>
+          </select>
+          <button onclick="generateRealVideo()" class="bg-amber-500 text-black font-bold px-4 py-2.5 rounded-xl">🎥 Generate Video</button>
+        </div>
+      </div>
+
+      <div id="video-box" class="glass p-4 rounded-2xl hidden space-y-3 text-center">
+        <canvas id="video-canvas" width="640" height="360" class="w-full rounded-xl bg-black border border-slate-700"></canvas>
+        <p id="video-status" class="text-xs text-amber-300">Video render ho raha hai...</p>
+        <a id="download-video-btn" download="ai-creator-video.webm" class="hidden inline-block bg-emerald-600 text-xs font-bold px-4 py-2 rounded-xl">⬇️ Download Video File</a>
+      </div>
+    </section>
+
+    <section id="tab-voice" class="tab-content space-y-4">
+      <div class="glass p-4 rounded-2xl space-y-3">
+        <h2 class="font-bold text-sm text-cyan-300">🎙️ AI Voice Changer & Multi-Language Dubbing</h2>
+        <div class="flex gap-2">
+          <textarea id="voice-text" rows="3" placeholder="Yahan likhein ya mic se bolkar dubbing karein..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm"></textarea>
+          <button onclick="startVoiceInput('voice-text')" class="bg-slate-800 px-3 rounded-xl border border-slate-700 text-lg">🎤</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <select id="voice-lang" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5">
+            <option value="hi-IN">Hindi Dubbing</option>
+            <option value="en-US">English Dubbing</option>
+            <option value="gu-IN">Gujarati Dubbing</option>
+            <option value="es-ES">Spanish Dubbing</option>
+          </select>
+          <select id="voice-pitch" class="bg-slate-900 border border-slate-700 rounded-xl p-2.5">
+            <option value="1.0">Natural Voice</option>
+            <option value="1.45">Female / Soft Voice</option>
+            <option value="0.65">Male / Heavy Bass</option>
+            <option value="1.8">Cartoon / Kid Voice</option>
+          </select>
+        </div>
+        <button onclick="speakText()" class="w-full bg-cyan-600 py-2.5 rounded-xl text-sm font-bold">🔊 Play Dubbed Voice</button>
+      </div>
+    </section>
+
+    <section id="tab-wallet" class="tab-content space-y-4">
+      <div class="glass p-4 rounded-2xl space-y-3 text-center">
+        <h2 class="font-bold text-sm text-emerald-300">💎 Pi Mainnet Wallet & Pro Pass</h2>
+        <p class="text-xs text-gray-400">Har tool use karne par 1 credit lagta hai. Free credits khatam hone par Pi se recharge karein.</p>
+        <div class="p-4 bg-slate-900/90 rounded-xl border border-amber-500/30">
+          <p class="text-xl font-extrabold text-amber-400">0.1 π = 30 Pro Credits</p>
+          <p class="text-[11px] text-gray-400 mt-1">100% Mainnet Verified Transaction</p>
+          <button onclick="buyCreditsWithPi()" class="mt-3 w-full bg-amber-500 text-black font-bold py-2.5 rounded-xl text-sm">
+            Pay 0.1 Pi & Get 30 Credits
+          </button>
+        </div>
+        <button onclick="addFreeCredits()" class="w-full bg-slate-800 border border-slate-700 py-2.5 rounded-xl text-xs text-purple-300 font-semibold">
+          🎁 Claim Daily +2 Free Credits
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="glass fixed bottom-0 left-0 right-0 flex justify-around py-2.5 text-[11px] border-t border-slate-800">
+    <button onclick="switchTab('script', this)" class="nav-btn text-purple-400 font-bold flex flex-col items-center"><span>💡</span>Script</button>
+    <button onclick="switchTab('image', this)" class="nav-btn text-gray-400 flex flex-col items-center"><span>🎨</span>Image</button>
+    <button onclick="switchTab('video', this)" class="nav-btn text-gray-400 flex flex-col items-center"><span>🎬</span>Video</button>
+    <button onclick="switchTab('voice', this)" class="nav-btn text-gray-400 flex flex-col items-center"><span>🎙️</span>Voice</button>
+    <button onclick="switchTab('wallet', this)" class="nav-btn text-gray-400 flex flex-col items-center"><span>💎</span>Wallet</button>
+  </nav>
+
+  <script>
+    const Pi = window.Pi;
+    
